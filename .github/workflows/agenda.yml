@@ -26,9 +26,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -38,7 +38,7 @@ jobs:
       # would bloat the repo forever. They live in the Actions cache instead, so a normal run
       # re-downloads nothing and never re-spends Apify credit. venues.json is both committed
       # (a good starting point) and cached, so a newly seen venue is geocoded once, not daily.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             img
@@ -85,9 +85,9 @@ jobs:
           cp -r img _site/ 2>/dev/null || true
           du -sh _site
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
